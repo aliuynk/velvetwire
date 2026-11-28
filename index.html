@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>VelvetWire — Face-Down Dinner Party Mystery (EN &amp; TR)</title>
+  <meta name="description" content="No printing, no TV screens. Put phones face-down around the dinner table while secret wiretap clues buzz individual phones in real time. Play Act I free.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "VelvetWire — Face-Down Dinner Party Mystery",
+    "applicationCategory": "GameApplication",
+    "inLanguage": ["en", "tr"],
+    "url": "https://aliuynk.github.io/velvetwire/",
+    "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "USD", "url": "https://tomris.gumroad.com/l/kowoim" }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill">🕯️ NO PRINTING • PHONES FACE-DOWN • 4–6 PLAYERS</span>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+        </div>
+      </div>
+      <h1 id="storyTitle">The Last Toast at Villa Pera</h1>
+      <p id="storySubtitle" class="sub">A 75-minute face-down dinner party mystery for 4–6 guests</p>
+    </header>
+
+    <section class="mode-bar">
+      <button type="button" id="modeHostBtn" class="mode-btn" aria-pressed="true">Host Table Control</button>
+      <button type="button" id="modeGuestBtn" class="mode-btn" aria-pressed="false">Guest Seat (My Phone)</button>
+    </section>
+
+    <!-- HOST VIEW -->
+    <section id="hostPanel" class="panel">
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="label-sm">TABLE ROOM CODE</div>
+            <div id="roomCodeDisplay" class="room-code">4829</div>
+          </div>
+          <button type="button" id="newRoomBtn" class="btn btn-outline btn-sm">New Room</button>
+        </div>
+        <p id="settingText" class="prose"></p>
+        <div class="share-box">
+          <div class="label-sm" id="shareLabel">Share these seat links with friends at the table (or tell them the Room Code):</div>
+          <div id="seatLinksGrid" class="seat-links"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <h2 id="actsHeading">Evening Audio &amp; Clue Pacing</h2>
+          <span id="hostTierBadge" class="badge">ACT I FREE</span>
+        </div>
+        <div id="actsContainer" class="acts-stack"></div>
+      </div>
+
+      <div id="unlockCard" class="card unlock-card">
+        <div class="badge badge-gold">HOST PASS — $12 ONCE (ENTIRE TABLE UNLOCKS)</div>
+        <h2 id="unlockTitle">Ready for Act II, Act III &amp; Final Reveal?</h2>
+        <p id="unlockDesc" class="prose">One $12 Host Pass unlocks the full 75-minute evening for everyone at your table—including today's guests and future dinner parties.</p>
+        <div class="cta-row">
+          <a id="buyHostPassLink" class="btn btn-gold" href="https://tomris.gumroad.com/l/kowoim" target="_blank" rel="noopener noreferrer">Get Host Pass ($12)</a>
+        </div>
+        <form id="hostLicenseForm" class="inline-form">
+          <input id="hostLicenseInput" type="text" class="text-input" placeholder="Paste Gumroad License Key..." required>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock Table</button>
+        </form>
+        <p id="hostLicenseStatus" class="status-msg" role="status" aria-live="polite"></p>
+        <div id="tablePassBox" class="pass-box" hidden>
+          <strong id="tablePassLabel">Guest Table Pass:</strong>
+          <code id="tablePassCode"></code>
+          <span class="muted">Share this 6-char code with guests on Acts II &amp; III!</span>
+        </div>
+      </div>
+
+      <div id="revealCard" class="card" hidden>
+        <button type="button" id="revealBtn" class="btn btn-primary">Open Final Solution &amp; Culprit Reveal</button>
+        <div id="revealContent" class="reveal-box" hidden>
+          <h3 id="revealTitle"></h3>
+          <p id="revealSummary" class="prose"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUEST VIEW -->
+    <section id="guestPanel" class="panel" hidden>
+      <div class="card">
+        <div class="two-col">
+          <div>
+            <label for="guestRoomInput" class="label-sm">Table Room Code</label>
+            <input id="guestRoomInput" type="text" class="text-input" maxlength="6" value="4829">
+          </div>
+          <div>
+            <label for="guestSeatSelect" class="label-sm">Your Seat</label>
+            <select id="guestSeatSelect" class="text-input"></select>
+          </div>
+        </div>
+        <button type="button" id="faceDownToggleBtn" class="btn btn-primary" style="margin-top:10px;width:100%">
+          Enable Face-Down Wiretap Mode (Chime + Buzz)
+        </button>
+      </div>
+
+      <div id="dossierCard" class="card">
+        <div class="card-row">
+          <div>
+            <span id="roleBadge" class="badge"></span>
+            <h2 id="roleName" style="margin:6px 0 2px"></h2>
+            <div id="roleTitle" class="muted"></div>
+          </div>
+        </div>
+        <p id="rolePublic" class="prose"></p>
+        <div class="secret-box">
+          <div class="label-sm">YOUR PRIVATE SECRET (DO NOT READ ALOUD)</div>
+          <p id="roleSecret" class="prose"></p>
+          <p id="roleAlibi" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Private Wiretap Intercepts</h3>
+        <div class="act-tabs">
+          <button type="button" class="act-chip" data-act="act1" aria-pressed="true">Act I (Free)</button>
+          <button type="button" class="act-chip" data-act="act2" aria-pressed="false">Act II 🔒</button>
+          <button type="button" class="act-chip" data-act="act3" aria-pressed="false">Act III 🔒</button>
+        </div>
+        <div id="guestClueBox" class="clue-box"></div>
+        <form id="guestPassForm" class="inline-form" style="margin-top:10px" hidden>
+          <input id="guestPassInput" type="text" class="text-input" placeholder="Enter 6-char Host Table Pass..." required>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock Acts II–III</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a href="https://aliuynk.github.io/">Tomris Studio</a> • <a href="mailto:ali.uyanik6@gmail.com">ali.uyanik6@gmail.com</a>
+    </footer>
+  </main>
+
+  <script src="story-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
